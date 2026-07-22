@@ -436,7 +436,8 @@ tbody tr:hover { background: rgba(37,99,235,0.05); }
     background: radial-gradient(circle, rgba(37,99,235,0.15), transparent 70%);
     pointer-events: none;
 }
-.weather-current .w-icon { font-size: 52px; margin-bottom: 4px; line-height: 1; filter: drop-shadow(0 4px 14px rgba(37,99,235,0.25)); }
+.weather-current .w-icon { margin-bottom: 4px; line-height: 1; color: var(--accent); filter: drop-shadow(0 4px 14px rgba(37,99,235,0.25)); }
+.weather-current .w-icon svg { width: 52px; height: 52px; }
 .weather-current .w-temp { font-family: var(--mono); font-size: 44px; font-weight: 500; color: var(--text); line-height: 1; letter-spacing: -1.5px; font-variant-numeric: tabular-nums; }
 .weather-current .w-desc { font-family: var(--mono); font-size: 10px; color: var(--cyan); font-weight: 500; margin-top: 6px; text-transform: uppercase; letter-spacing: 1px; }
 .weather-current .w-city { font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 6px; font-weight: 400; letter-spacing: 0.2px; }
@@ -449,7 +450,8 @@ tbody tr:hover { background: rgba(37,99,235,0.05); }
     transition: background .1s;
 }
 .weather-stat:hover { background: var(--card2); }
-.weather-stat .ws-icon { font-size: 18px; margin-bottom: 4px; opacity: 0.9; }
+.weather-stat .ws-icon { margin-bottom: 4px; color: var(--accent); }
+.weather-stat .ws-icon svg { width: 18px; height: 18px; }
 .weather-stat .ws-val { font-family: var(--mono); font-size: 18px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
 .weather-stat .ws-lbl { font-family: var(--mono); font-size: 9px; color: var(--muted); font-weight: 500; text-transform: uppercase; letter-spacing: 0.6px; margin-top: 2px; }
 
@@ -464,7 +466,9 @@ tbody tr:hover { background: rgba(37,99,235,0.05); }
 }
 .forecast-day:hover { border-color: var(--accent); background: var(--card2); }
 .forecast-day .fd-day { font-family: var(--mono); font-size: 9px; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-.forecast-day .fd-icon { font-size: 20px; margin: 6px 0 4px; }
+.forecast-day .fd-icon { margin: 6px 0 4px; color: var(--accent); }
+.forecast-day .fd-icon svg { width: 20px; height: 20px; }
+svg.nic { width: 15px; height: 15px; vertical-align: -2px; margin-right: 6px; color: var(--accent); }
 .forecast-day .fd-max { font-family: var(--mono); font-size: 13px; font-weight: 600; color: var(--text); font-variant-numeric: tabular-nums; }
 .forecast-day .fd-min { font-family: var(--mono); font-size: 10px; color: var(--muted); font-weight: 500; font-variant-numeric: tabular-nums; }
 .forecast-day .fd-rain { font-family: var(--mono); font-size: 9px; color: var(--cyan); margin-top: 4px; font-weight: 500; font-variant-numeric: tabular-nums; }
@@ -636,7 +640,8 @@ footer a:hover { color: var(--text); }
     transition: transform .15s ease, box-shadow .15s;
 }
 #chatbot-toggle:hover { transform: translateY(-1px); box-shadow: 0 12px 28px rgba(37,99,235,0.45); }
-#chatbot-toggle .chatbot-icon { font-size: 18px; line-height: 1; }
+#chatbot-toggle .chatbot-icon { line-height: 1; display: grid; place-items: center; }
+#chatbot-toggle .chatbot-icon svg { width: 22px; height: 22px; }
 #chatbot-toggle .chatbot-pulse {
     width: 8px; height: 8px; border-radius: 50%;
     background: #10ff88; box-shadow: 0 0 10px #10ff88;
@@ -906,7 +911,7 @@ footer a:hover { color: var(--text); }
     .forecast-strip { grid-template-columns: repeat(4, 1fr); grid-column: span 1; gap: 4px; }
     .weather-stats { grid-column: span 1; grid-template-columns: repeat(2, 1fr); }
     .forecast-day { padding: 8px 4px; }
-    .forecast-day .fd-icon { font-size: 18px; }
+    .forecast-day .fd-icon svg { width: 18px; height: 18px; }
     .weather-current { padding: 14px; }
     .w-temp { font-size: 42px !important; }
 
@@ -1002,7 +1007,7 @@ footer a:hover { color: var(--text); }
   <button data-view="eoap">Apartamentos · EOAP</button>
   <button data-view="oat">Plataformas · OAT</button>
   <button data-view="comp">Comparativa</button>
-  <button data-view="origen">Origen &amp; Gasto · 🇬🇧 UK</button>
+  <button data-view="origen">Origen &amp; Gasto · UK</button>
   <button data-view="econ">Economía</button>
   <button data-view="airport">Aeropuertos ALC · VLC</button>
   <button data-view="weather">Clima &amp; Playa</button>
@@ -1109,7 +1114,7 @@ footer a:hover { color: var(--text); }
   <!-- ── DTI · DENSIDAD HOTELERA · STAY-RATE ──────── -->
   <div id="view-dti" class="view">
     <div class="airport-note">
-      🏆 <b>Benidorm · Destino Turístico Inteligente pionero</b> (sello SEGITTUR). La ciudad concentra una de las mayores densidades hoteleras del mundo: más de <b>40.000 plazas hoteleras</b> en apenas 38,5 km² de término municipal. Esta pestaña reúne los indicadores que definen su modelo turístico único — densidad, estancia larga, dependencia UK y huella sobre el residente.
+      <svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0zM7 6H4v1a3 3 0 0 0 3 3M17 6h3v1a3 3 0 0 1-3 3"/></svg><b>Benidorm · Destino Turístico Inteligente pionero</b> (sello SEGITTUR). La ciudad concentra una de las mayores densidades hoteleras del mundo: más de <b>40.000 plazas hoteleras</b> en apenas 38,5 km² de término municipal. Esta pestaña reúne los indicadores que definen su modelo turístico único — densidad, estancia larga, dependencia UK y huella sobre el residente.
     </div>
     <div id="kpis-dti" class="grid"></div>
 
@@ -1140,7 +1145,7 @@ footer a:hover { color: var(--text); }
     <section>
       <h2>Anotaciones de festividades clave <span class="pill">Picos visibles en EOH/OAT</span></h2>
       <div class="airport-note" style="font-size:11px;line-height:1.5">
-        📅 Las series de pernoctaciones de la pestaña <b>Hoteles</b> tienen marcadas las siguientes festividades que tradicionalmente generan picos de demanda:
+        <svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>Las series de pernoctaciones de la pestaña <b>Hoteles</b> tienen marcadas las siguientes festividades que tradicionalmente generan picos de demanda:
         <ul style="margin:8px 0 0 18px;padding:0;font-family:var(--mono);font-size:10.5px">
           <li><b style="color:var(--accent)">15–16 Mar</b> · Fallas Valencia (impacto Costa Blanca)</li>
           <li><b style="color:var(--gold)">Semana Santa</b> (variable, marzo–abril)</li>
@@ -1181,17 +1186,17 @@ footer a:hover { color: var(--text); }
   <!-- ── ORIGEN & GASTO ─────────────────────────── -->
   <div id="view-origen" class="view">
     <div class="airport-note">
-      🌍 Origen de los visitantes de Benidorm, en 3 capas:
+      <svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>Origen de los visitantes de Benidorm, en 3 capas:
       <b>(1)</b> Split España vs Extranjero real (EOH + OAT, sin EOAP para evitar doble conteo),
       <b>(2)</b> Rutas de los aeropuertos de Alicante (ALC) y Valencia (VLC) por país (Eurostat),
       <b>(3)</b> Llegadas internacionales a España por país (FRONTUR, referencia).
       <br><br>
-      🇬🇧 <b>Foco Reino Unido</b> — Benidorm es el destino #1 de británicos en España. Tarjetas dedicadas y correlación con el tipo de cambio GBP/EUR (BCE).
+      <svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg><b>Foco Reino Unido</b> — Benidorm es el destino #1 de británicos en España. Tarjetas dedicadas y correlación con el tipo de cambio GBP/EUR (BCE).
     </div>
     <div id="kpis-origen" class="grid"></div>
 
     <section>
-      <h2>🇬🇧 Pulso mercado UK <span class="pill">Pasajeros británicos · GBP/EUR · YoY</span></h2>
+      <h2><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px;color:var(--accent)"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><path d="M4 22v-7"/></svg>Pulso mercado UK <span class="pill">Pasajeros británicos · GBP/EUR · YoY</span></h2>
       <div id="kpis-uk" class="grid"></div>
       <p class="legend-note">El mercado británico concentra históricamente entre el 35% y el 50% de los pasajeros internacionales que entran por Alicante hacia Benidorm. Un GBP fuerte abarata el destino y se correlaciona con picos de pernoctación.</p>
     </section>
@@ -1256,7 +1261,7 @@ footer a:hover { color: var(--text); }
   <!-- ── ECONOMÍA ────────────────────────────────── -->
   <div id="view-econ" class="view">
     <div class="airport-note">
-      💶 Indicadores económicos que afectan al turismo en Benidorm: poder adquisitivo del turista (tipos de cambio), estacionalidad y presión humana sobre la ciudad. <b>Especial atención al GBP/EUR</b> dado el peso del mercado británico.
+      <svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12a7.9 7.9 0 0 0 7.8 8 7.7 7.7 0 0 0 5.2-2"/></svg>Indicadores económicos que afectan al turismo en Benidorm: poder adquisitivo del turista (tipos de cambio), estacionalidad y presión humana sobre la ciudad. <b>Especial atención al GBP/EUR</b> dado el peso del mercado británico.
     </div>
     <div id="kpis-econ" class="grid"></div>
 
@@ -1309,13 +1314,13 @@ footer a:hover { color: var(--text); }
       <div class="chart-wrap"><canvas id="chWeatherTemp"></canvas></div>
     </section>
     <section>
-      <h2>🏖️ Días de playa al año <span class="pill">T<sub>max</sub> ≥ 22°C · precipitación &lt; 1mm</span></h2>
+      <h2><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px;color:var(--accent)"><circle cx="8" cy="7" r="3"/><path d="M8 7 20 4M8 7l9 4M8 7v13M4 20h16"/></svg>Días de playa al año <span class="pill">T<sub>max</sub> ≥ 22°C · precipitación &lt; 1mm</span></h2>
       <div id="kpis-playa" class="grid"></div>
       <div class="chart-wrap"><canvas id="chDiasPlaya"></canvas></div>
       <p class="legend-note">Conteo anual de "días de playa" según criterio combinado de temperatura máxima ≥ 22°C y precipitación diaria &lt; 1mm. Benidorm presume oficialmente de ~300 días de sol al año — este indicador lo valida con datos meteorológicos verificables.</p>
     </section>
     <section>
-      <h2>🌊 Calidad del agua de baño <span class="pill">Náyade · Min. Sanidad</span></h2>
+      <h2><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:8px;color:var(--accent)"><path d="M2 6c1.5 0 2 1 3.5 1S8 6 9.5 6 12 7 13.5 7 16 6 17.5 6 20 7 22 7M2 12c1.5 0 2 1 3.5 1s2.5-1 4-1 2.5 1 4 1 2.5-1 4-1 2.5 1 4.5 1M2 18c1.5 0 2 1 3.5 1s2.5-1 4-1 2.5 1 4 1 2.5-1 4-1 2.5 1 4.5 1"/></svg>Calidad del agua de baño <span class="pill">Náyade · Min. Sanidad</span></h2>
       <div id="agua-estado" class="legend-note" style="margin:0 0 14px;color:var(--accent)">Consultando estado del agua…</div>
       <div id="kpis-agua" class="grid"></div>
       <p class="legend-note">Las principales playas de Benidorm (Playa de Levante, Playa de Poniente, Cala Mal Pas) ostentan tradicionalmente <b>Bandera Azul</b>. Fuente: <a href="https://nayade.sanidad.gob.es" target="_blank">Sistema Náyade</a> del Ministerio de Sanidad + ADEAC (Bandera Azul).</p>
@@ -1335,7 +1340,7 @@ footer a:hover { color: var(--text); }
   <!-- ── AEROPUERTOS ALC + VLC ───────────────────── -->
   <div id="view-airport" class="view">
     <div class="airport-note">
-      ✈️ Datos mensuales reales de los aeropuertos <b>Alicante-Elche Miguel Hernández (LEAL/ALC)</b> — a 60 km de Benidorm, principal puerta de entrada — y <b>Valencia-Manises (LEVC/VLC)</b> — a 135 km, mercados complementarios. Fuente: <a href="https://ec.europa.eu/eurostat/databrowser/view/avia_par_es" target="_blank" style="color:var(--accent)">Eurostat avia_par_es</a> + totales anuales <a href="https://www.aena.es/es/estadisticas/" target="_blank" style="color:var(--accent)">AENA</a>.
+      <svg class="nic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5a2.12 2.12 0 0 0-3-3L13 8 4.8 6.2a1 1 0 0 0-.9 1.7l4.3 3.7-2.6 3.5H3l1.5 2 2 1.5v-2.7l3.5-2.6 3.7 4.3a1 1 0 0 0 1.7-.9z"/></svg>Datos mensuales reales de los aeropuertos <b>Alicante-Elche Miguel Hernández (LEAL/ALC)</b> — a 60 km de Benidorm, principal puerta de entrada — y <b>Valencia-Manises (LEVC/VLC)</b> — a 135 km, mercados complementarios. Fuente: <a href="https://ec.europa.eu/eurostat/databrowser/view/avia_par_es" target="_blank" style="color:var(--accent)">Eurostat avia_par_es</a> + totales anuales <a href="https://www.aena.es/es/estadisticas/" target="_blank" style="color:var(--accent)">AENA</a>.
     </div>
     <div class="month-picker" style="display:flex;gap:10px;align-items:center;margin-bottom:14px;flex-wrap:wrap">
       <label style="font-size:12px;color:var(--muted);font-weight:600">Aeropuerto activo:</label>
@@ -1385,7 +1390,7 @@ footer a:hover { color: var(--text); }
 
 <!-- ── CHATBOT ──────────────────────────────────────────── -->
 <button id="chatbot-toggle" aria-label="Abrir asistente">
-  <span class="chatbot-icon">💬</span>
+  <span class="chatbot-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-8.5 8.5 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7A8.5 8.5 0 0 1 12.5 3 8.38 8.38 0 0 1 21 11.5Z"/></svg></span>
   <span class="chatbot-label">Asistente IA</span>
   <span class="chatbot-pulse"></span>
 </button>
@@ -2146,16 +2151,27 @@ function renderTable() {
 }
 
 // ─── WEATHER (Open-Meteo) ─────────────────────────────────────────────────
+const wsvg = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+const WICON = {
+    sun:      wsvg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+    partly:   wsvg('<path d="M12 2v2"/><path d="m4.9 4.9 1.4 1.4"/><path d="M20 12h2"/><path d="m17.7 4.9-1.4 1.4"/><path d="M16 12.5a4 4 0 1 0-6-4.5"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6Z"/>'),
+    cloud:    wsvg('<path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/>'),
+    fog:      wsvg('<path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M16 17H7M17 21H9"/>'),
+    drizzle:  wsvg('<path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M8 19v1M8 14v1M16 19v1M16 14v1M12 21v1M12 16v1"/>'),
+    rain:     wsvg('<path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M16 14v6M8 14v6M12 16v6"/>'),
+    snow:     wsvg('<path d="M4 14.9A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.24"/><path d="M8 15h.01M8 19h.01M12 17h.01M12 21h.01M16 15h.01M16 19h.01"/>'),
+    storm:    wsvg('<path d="M6 16.3A7 7 0 1 1 15.7 8h1.8a4.5 4.5 0 0 1 .5 8.97"/><path d="m13 12-3 5h4l-3 5"/>')
+};
 function weatherInfo(code) {
-    if (code === 0)           return { icon: '☀️', desc: 'Despejado' };
-    if (code <= 2)            return { icon: '🌤️', desc: 'Parcialmente nublado' };
-    if (code <= 3)            return { icon: '☁️', desc: 'Nublado' };
-    if (code <= 48)           return { icon: '🌫️', desc: 'Niebla' };
-    if (code <= 55)           return { icon: '🌦️', desc: 'Llovizna' };
-    if (code <= 65)           return { icon: '🌧️', desc: 'Lluvia' };
-    if (code <= 75)           return { icon: '❄️',  desc: 'Nieve' };
-    if (code <= 82)           return { icon: '🌩️', desc: 'Chubascos' };
-    return                           { icon: '⛈️',  desc: 'Tormenta' };
+    if (code === 0)           return { icon: WICON.sun,     desc: 'Despejado' };
+    if (code <= 2)            return { icon: WICON.partly,  desc: 'Parcialmente nublado' };
+    if (code <= 3)            return { icon: WICON.cloud,   desc: 'Nublado' };
+    if (code <= 48)           return { icon: WICON.fog,     desc: 'Niebla' };
+    if (code <= 55)           return { icon: WICON.drizzle, desc: 'Llovizna' };
+    if (code <= 65)           return { icon: WICON.rain,    desc: 'Lluvia' };
+    if (code <= 75)           return { icon: WICON.snow,    desc: 'Nieve' };
+    if (code <= 82)           return { icon: WICON.storm,   desc: 'Chubascos' };
+    return                           { icon: WICON.storm,   desc: 'Tormenta' };
 }
 
 async function loadWeather() {
@@ -2205,22 +2221,22 @@ function renderWeather(d) {
 
     document.getElementById("wStats").innerHTML = `
       <div class="weather-stat">
-        <div class="ws-icon">💧</div>
+        <div class="ws-icon">${wsvg('<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5S5 13 5 15a7 7 0 0 0 7 7Z"/>')}</div>
         <div class="ws-val">${humidity ?? "—"}%</div>
         <div class="ws-lbl">Humedad</div>
       </div>
       <div class="weather-stat">
-        <div class="ws-icon">💨</div>
+        <div class="ws-icon">${wsvg('<path d="M12.8 19.6A2 2 0 1 0 14 16H2M17.5 8a2.5 2.5 0 1 1 2 4H2M9.8 4.4A2 2 0 1 1 11 8H2"/>')}</div>
         <div class="ws-val">${Math.round(cw.windspeed)} km/h</div>
         <div class="ws-lbl">Viento</div>
       </div>
       <div class="weather-stat">
-        <div class="ws-icon">🌡️</div>
+        <div class="ws-icon">${wsvg('<path d="M14 4.5V14a4 4 0 1 1-4 0V4.5a2 2 0 0 1 4 0Z"/>')}</div>
         <div class="ws-val">${feels != null ? Math.round(feels) + "°" : "—"}</div>
         <div class="ws-lbl">Sensación</div>
       </div>
       <div class="weather-stat">
-        <div class="ws-icon">🔆</div>
+        <div class="ws-icon">${wsvg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>')}</div>
         <div class="ws-val">${uv != null ? uv.toFixed(1) : "—"}</div>
         <div class="ws-lbl">Índice UV</div>
       </div>
@@ -2710,7 +2726,7 @@ function renderAirport(agg, rows) {
             { lbl: "Total pax · último mes",   val: fmt0.format(totalLast),          sub: `${last || "—"} · ${aenaLabel(CURRENT_AIRPORT)}`,            cls: "" },
             { lbl: "1º mercado",                val: COUNTRY_NAMES[t1[0]] || t1[0],   sub: fmt0.format(t1[1]) + " pax",                                cls: "" },
             { lbl: "2º mercado",                val: COUNTRY_NAMES[t2[0]] || t2[0],   sub: fmt0.format(t2[1]) + " pax",                                cls: " gold" },
-            { lbl: "🇬🇧 Cuota UK",              val: cuotaUK + " %",                  sub: uk ? fmt0.format(uk[1]) + " pax británicos" : "—",          cls: " green" },
+            { lbl: "Cuota UK",              val: cuotaUK + " %",                  sub: uk ? fmt0.format(uk[1]) + " pax británicos" : "—",          cls: " green" },
             { lbl: `Pasajeros ${lastY} (AENA)`, val: paxAENA[paxAENA.length-1].toFixed(1) + " M", sub: `${yoyP >= 0 ? "+" : ""}${yoyP}% vs ${lastY-1}`, cls: "" },
             { lbl: `Operaciones ${lastY}`,      val: fmt0.format(ops[ops.length-1]),  sub: `${yoyO >= 0 ? "+" : ""}${yoyO}% vs ${lastY-1}`,            cls: " gold" },
         ].map(k => `<div class="kpi${k.cls}"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="sub">${k.sub}</div></div>`).join("");
@@ -2935,7 +2951,7 @@ function renderOrigenLocal() {
         { lbl: "YTD nacionales",                  val: fmt0.format(ytdEsp),              sub: "Acumulado año en curso",         cls: " green" },
     ].map(k => `<div class="kpi${k.cls}"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="sub">${k.sub}</div></div>`).join("");
 
-    // 🇬🇧 KPIs Foco UK
+    // KPIs Foco UK
     renderUKKPIs();
 
     lineChart("chOrigenMix", [
@@ -4211,7 +4227,7 @@ function answerQuery(rawQ) {
         return "¡Hola! Soy un analista basado 100% en los datos del observatorio. Puedo:\n\n• Resolver datos puntuales (\"pernoctaciones agosto 2024\")\n• Analizar tendencias (\"cómo han variado las pernoctaciones desde 2020\")\n• Comparar periodos o segmentos (\"compara hoteles vs plataformas 2023-2024\")\n• Rankings (\"mejores meses de ocupación últimos 3 años\")\n• Comparativa interanual (\"viajeros 2024 vs 2023\")";
     }
     if (chatMatch(q, ["ayuda", "que puedes", "que sabes", "help"])) {
-        return "Tengo acceso a todos los datos del dashboard. Puedo combinar varios para análisis:\n\n📊 <b>Métricas</b>: pernoctaciones, viajeros, ocupación, estancia media, ADR, RevPAR, personal, alojamientos OAT, planta hotelera/apartamentos\n🌐 <b>Otros</b>: aeropuertos ALC + VLC, mercados emisores (foco 🇬🇧 UK), gasto turista, tipos de cambio BCE, clima, días de playa, densidad hotelera, TRAM FGV\n\n<b>Tipos de pregunta:</b>\n• Puntual: \"ocupación julio 2024\"\n• Tendencia: \"evolución de las pernoctaciones desde 2019\"\n• Rango: \"viajeros últimos 24 meses\"\n• Comparación: \"hoteles vs apartamentos 2023-2024\"\n• Interanual: \"pernoctaciones 2025 vs 2024\"\n• Ranking: \"mejores meses de ADR\"\n• Estacionalidad: \"verano 2024 vs verano 2023\"\n• Específicas Benidorm: \"densidad hotelera\", \"cuota UK\", \"días de playa\"";
+        return "Tengo acceso a todos los datos del dashboard. Puedo combinar varios para análisis:\n\n📊 <b>Métricas</b>: pernoctaciones, viajeros, ocupación, estancia media, ADR, RevPAR, personal, alojamientos OAT, planta hotelera/apartamentos\n🌐 <b>Otros</b>: aeropuertos ALC + VLC, mercados emisores (foco UK), gasto turista, tipos de cambio BCE, clima, días de playa, densidad hotelera, TRAM FGV\n\n<b>Tipos de pregunta:</b>\n• Puntual: \"ocupación julio 2024\"\n• Tendencia: \"evolución de las pernoctaciones desde 2019\"\n• Rango: \"viajeros últimos 24 meses\"\n• Comparación: \"hoteles vs apartamentos 2023-2024\"\n• Interanual: \"pernoctaciones 2025 vs 2024\"\n• Ranking: \"mejores meses de ADR\"\n• Estacionalidad: \"verano 2024 vs verano 2023\"\n• Específicas Benidorm: \"densidad hotelera\", \"cuota UK\", \"días de playa\"";
     }
 
     // ── Detección de intent de análisis ──
@@ -4324,7 +4340,7 @@ function answerQuery(rawQ) {
             const cuotaUK = total && uk ? (uk[1] / total * 100).toFixed(1) + "%" : "n/d";
             const txt = top5.map((c,i) => `${i+1}. ${COUNTRY_NAMES[c[0]] || c[0]}: ${chatNum0(c[1], " pax")}`).join("\n");
             const aptLbl = CURRENT_AIRPORT === "LEAL" ? "Alicante (ALC)" : CURRENT_AIRPORT === "LEVC" ? "Valencia (VLC)" : "Alicante + Valencia";
-            return `Aeropuertos ${aptLbl} · ${fmtMonth(target)}\nTotal: ${chatNum0(total, " pasajeros")}\n🇬🇧 Cuota UK: ${cuotaUK}\n\nTop 5 mercados:\n${txt}`;
+            return `Aeropuertos ${aptLbl} · ${fmtMonth(target)}\nTotal: ${chatNum0(total, " pasajeros")}\nCuota UK: ${cuotaUK}\n\nTop 5 mercados:\n${txt}`;
         }
         return "Los datos del aeropuerto se cargan al abrir la pestaña \"Aeropuertos ALC · VLC\" u \"Origen y Gasto\". Ábrelas y vuelve a preguntar.";
     }
@@ -4530,7 +4546,7 @@ function initChatbot() {
 // BENIDORM · MÓDULOS ESPECÍFICOS
 // ═══════════════════════════════════════════════════════════════════════════
 
-// ─── 🇬🇧 FOCO MERCADO UK ───────────────────────────────────────────────────
+// ─── FOCO MERCADO UK ───────────────────────────────────────────────────
 function renderUKKPIs() {
     const root = document.getElementById("kpis-uk");
     if (!root) return;
@@ -4553,10 +4569,10 @@ function renderUKKPIs() {
         let ytdUK = 0;
         Object.entries(uk).forEach(([t, v]) => { if (t.startsWith(ytdYear)) ytdUK += v; });
         cards.push(
-            { lbl: "🇬🇧 Pasajeros UK · último mes", val: fmt0.format(ukNow), sub: lastM || "—", cls: "" },
-            { lbl: "🇬🇧 Variación YoY UK",          val: yoy == null ? "n/d" : `${arrow} ${fmt.format(Math.abs(yoy))}%`, sub: prevM || "—", cls: yoy >= 0 ? " green" : " gold" },
-            { lbl: "🇬🇧 Cuota UK · último mes",     val: fmt.format(cuotaUK) + " %", sub: "Sobre internacional total", cls: " gold" },
-            { lbl: "🇬🇧 YTD UK · año en curso",     val: fmt0.format(ytdUK), sub: `Acumulado ${ytdYear}`, cls: " green" },
+            { lbl: "Pasajeros UK · último mes", val: fmt0.format(ukNow), sub: lastM || "—", cls: "" },
+            { lbl: "Variación YoY UK",          val: yoy == null ? "n/d" : `${arrow} ${fmt.format(Math.abs(yoy))}%`, sub: prevM || "—", cls: yoy >= 0 ? " green" : " gold" },
+            { lbl: "Cuota UK · último mes",     val: fmt.format(cuotaUK) + " %", sub: "Sobre internacional total", cls: " gold" },
+            { lbl: "YTD UK · año en curso",     val: fmt0.format(ytdUK), sub: `Acumulado ${ytdYear}`, cls: " green" },
         );
     }
     if (CHAT_STATE.ecb?.GBP) {
@@ -4565,7 +4581,7 @@ function renderUKKPIs() {
         cards.push({ lbl: "EUR → GBP (BCE)", val: "Abre Economía", sub: "Carga tipos de cambio", cls: "" });
     }
     if (!cards.length) {
-        root.innerHTML = `<div class="kpi"><div class="lbl">🇬🇧 Foco UK</div><div class="val">Cargando…</div><div class="sub">Datos del aeropuerto se cargan al abrir esta pestaña</div></div>`;
+        root.innerHTML = `<div class="kpi"><div class="lbl">Foco UK</div><div class="val">Cargando…</div><div class="sub">Datos del aeropuerto se cargan al abrir esta pestaña</div></div>`;
         return;
     }
     root.innerHTML = cards.map(k => `<div class="kpi${k.cls}"><div class="lbl">${k.lbl}</div><div class="val">${k.val}</div><div class="sub">${k.sub}</div></div>`).join("");
@@ -4609,7 +4625,7 @@ async function loadDiasPlaya() {
         const min = Math.min(...diasPorAnyo);
         const yearUlt = years.at(-1);
         document.getElementById("kpis-playa").innerHTML = [
-            { lbl: `🏖️ Días playa ${yearUlt}`,  val: fmt0.format(ult),  sub: `${cobertura.at(-1)} días observados`,           cls: "" },
+            { lbl: `Días playa ${yearUlt}`,  val: fmt0.format(ult),  sub: `${cobertura.at(-1)} días observados`,           cls: "" },
             { lbl: "Media últimos 5 años",       val: fmt0.format(prom), sub: "Días con T≥22°C y &lt;1mm lluvia",              cls: " gold" },
             { lbl: "Récord histórico (período)", val: fmt0.format(max),  sub: `Año ${years[diasPorAnyo.indexOf(max)]}`,         cls: " green" },
             { lbl: "Mínimo (período)",           val: fmt0.format(min),  sub: `Año ${years[diasPorAnyo.indexOf(min)]}`,         cls: "" },
@@ -4658,7 +4674,7 @@ async function loadCalidadAgua() {
     ];
     const html = playas.map(p => {
         const cls = p.banderaAzul ? " green" : "";
-        const badge = p.banderaAzul ? "🏖️ Bandera Azul ADEAC" : "Sin Bandera Azul";
+        const badge = p.banderaAzul ? "Bandera Azul ADEAC" : "Sin Bandera Azul";
         return `<div class="kpi${cls}">
             <div class="lbl">${p.name}</div>
             <div class="val">${p.estado}</div>
@@ -4712,7 +4728,7 @@ async function loadDTI() {
         { lbl: "Estancia media hoteles",       val: lastStayEOH != null ? fmt.format(lastStayEOH) + " d"      : "—",   sub: "Benchmark nacional ~3 d",                  cls: "" },
         { lbl: "Estancia media apartamentos",  val: lastStayEOAP != null ? fmt.format(lastStayEOAP) + " d"   : "—",   sub: "Largo plazo / second-home",                 cls: " gold" },
         { lbl: "Estancia media plataformas",   val: lastStayOAT != null ? fmt.format(lastStayOAT) + " d"     : "—",   sub: "OAT · Airbnb/Booking",                       cls: " green" },
-        { lbl: "🇬🇧 Cuota UK aeropuertos",      val: cuotaUK != null ? fmt.format(cuotaUK) + " %"             : "—",   sub: "Abre Aeropuertos para refrescar",           cls: " gold" },
+        { lbl: "Cuota UK aeropuertos",      val: cuotaUK != null ? fmt.format(cuotaUK) + " %"             : "—",   sub: "Abre Aeropuertos para refrescar",           cls: " gold" },
         { lbl: "Pernoctaciones / residente",   val: ratioPresion != null ? fmt.format(ratioPresion)           : "—",   sub: `Padrón ${fmt0.format(popAnyo)} · pernoct mes`, cls: " green" },
         { lbl: "Población residente",           val: fmt0.format(popAnyo),                                              sub: "INE Padrón (último disponible)",            cls: "" },
         { lbl: "Sello DTI",                     val: "SEGITTUR",                                                        sub: "Destino Turístico Inteligente pionero",      cls: " gold" },
