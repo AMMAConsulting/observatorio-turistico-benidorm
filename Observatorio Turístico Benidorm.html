@@ -1251,10 +1251,10 @@ footer a:hover { color: var(--text); }
     </section>
 
     <section>
-      <h2>Gasto medio por turista internacional <span class="pill">EGATUR · Andalucía</span></h2>
+      <h2>Gasto medio por turista internacional <span class="pill">EGATUR · España</span></h2>
       <div id="egatur-estado" class="legend-note" style="margin:0 0 14px;color:var(--accent)">Cargando EGATUR…</div>
       <div class="chart-wrap"><canvas id="chEgatur"></canvas></div>
-      <p class="legend-note">Gasto medio por turista y gasto medio diario. EGATUR no publica nivel municipal; se usa el dato de Comunitat Valenciana como aproximación territorial para Benidorm.</p>
+      <p class="legend-note">Gasto medio por turista y gasto medio diario. EGATUR no publica nivel municipal; se usa el dato del total nacional como referencia para Benidorm.</p>
     </section>
   </div>
 
@@ -4904,6 +4904,73 @@ window.addEventListener("DOMContentLoaded", () => {
     initChatbot();
     bindAirportSelector();
 });
+</script>
+<style>.fuente-graf{font-size:11px;opacity:.75;margin:8px 2px 0;line-height:1.4}.fuente-graf a{color:inherit;text-decoration:underline}</style>
+<script>
+const CAJA_GRAFICA = "section";
+const FUENTES_GRAFICAS = {
+  "chPernocEOH": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
+  "chViajEOH": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
+  "chOcupEOH": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
+  "chEstEOH": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
+  "chPersonalEOH": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
+  "chPlantaEOH": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
+  "chPernocEOAP": [["INE · Encuesta de Ocupación en Apartamentos Turísticos", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=239"]],
+  "chViajEOAP": [["INE · Encuesta de Ocupación en Apartamentos Turísticos", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=239"]],
+  "chOcupEOAP": [["INE · Encuesta de Ocupación en Apartamentos Turísticos", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=239"]],
+  "chEstEOAP": [["INE · Encuesta de Ocupación en Apartamentos Turísticos", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=239"]],
+  "chPersonalEOAP": [["INE · Encuesta de Ocupación en Apartamentos Turísticos", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=239"]],
+  "chPlantaEOAP": [["INE · Encuesta de Ocupación en Apartamentos Turísticos", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=239"]],
+  "chOATPernoc": [["INE · Ocupación en alojamientos turísticos a partir de plataformas digitales", "https://ine.es/experimental/ocupacion/experimental_ocupacion.htm"]],
+  "chOATEst": [["INE · Ocupación en alojamientos turísticos a partir de plataformas digitales", "https://ine.es/experimental/ocupacion/experimental_ocupacion.htm"]],
+  "chOATCuota": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"], ["INE · Encuesta de Ocupación en Apartamentos Turísticos", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=239"], ["INE · Ocupación en alojamientos turísticos a partir de plataformas digitales", "https://ine.es/experimental/ocupacion/experimental_ocupacion.htm"]],
+  "chCompPernoc": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"], ["INE · Encuesta de Ocupación en Apartamentos Turísticos", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=239"], ["INE · Ocupación en alojamientos turísticos a partir de plataformas digitales", "https://ine.es/experimental/ocupacion/experimental_ocupacion.htm"]],
+  "chCompViaj": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"], ["INE · Encuesta de Ocupación en Apartamentos Turísticos", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=239"]],
+  "chCompOcup": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"], ["INE · Encuesta de Ocupación en Apartamentos Turísticos", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=239"]],
+  "chCompEst": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"], ["INE · Encuesta de Ocupación en Apartamentos Turísticos", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=239"], ["INE · Ocupación en alojamientos turísticos a partir de plataformas digitales", "https://ine.es/experimental/ocupacion/experimental_ocupacion.htm"]],
+  "chCompPers": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"], ["INE · Encuesta de Ocupación en Apartamentos Turísticos", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=239"]],
+  "chOrigenMix": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"], ["INE · Ocupación en alojamientos turísticos a partir de plataformas digitales", "https://ine.es/experimental/ocupacion/experimental_ocupacion.htm"]],
+  "chOrigenCuota": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"], ["INE · Ocupación en alojamientos turísticos a partir de plataformas digitales", "https://ine.es/experimental/ocupacion/experimental_ocupacion.htm"]],
+  "chFrontur": [["INE · FRONTUR", "https://www.ine.es/dyngs/Prensa/FRONTUR0125.htm"]],
+  "chGini": [["Elaboración propia con INE · EOH", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
+  "chPresion": [["Elaboración propia con INE · EOH, EOAP y plataformas", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"], ["INE · Padrón municipal", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=517"]],
+  "chEgatur": [["INE · EGATUR (total nacional)", "https://www.ine.es/dyngs/Prensa/EGATUR0125.htm"]],
+  "chWeatherTemp": [["Open-Meteo", "https://open-meteo.com/en/docs"]],
+  "chClimaTemp": [["Open-Meteo · Historical Weather API (ERA5)", "https://open-meteo.com/en/docs/historical-weather-api"]],
+  "chClimaPrecip": [["Open-Meteo · Historical Weather API (ERA5)", "https://open-meteo.com/en/docs/historical-weather-api"]],
+  "chAirportMonthly": [["Eurostat · avia_par_es", "https://ec.europa.eu/eurostat/databrowser/view/avia_par_es/default/table"]],
+  "chAirportPax": [["Aena · Estadísticas de tráfico", "https://www.aena.es/es/estadisticas/informes-mensuales.html"]],
+  "chAirportOps": [["Aena · Estadísticas de tráfico", "https://www.aena.es/es/estadisticas/informes-mensuales.html"]],
+  "chAirportRoutes": [["Eurostat · avia_par_es", "https://ec.europa.eu/eurostat/databrowser/view/avia_par_es/default/table"]],
+  "chAirportTop10": [["Eurostat · avia_par_es", "https://ec.europa.eu/eurostat/databrowser/view/avia_par_es/default/table"]],
+  "chIRSH": [["INE · Índices de Precios y Rentabilidad Hotelera (IRSH)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=6357"]],
+  "chDensidad": [["Elaboración propia con INE · EOH", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
+  "chStayRate": [["INE · Encuesta de Ocupación Hotelera (puntos turísticos)", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"]],
+  "chUkConc": [["Eurostat · avia_par_es", "https://ec.europa.eu/eurostat/databrowser/view/avia_par_es/default/table"]],
+  "chPresionDTI": [["Elaboración propia con INE · EOH, EOAP y plataformas", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=238"], ["INE · Padrón municipal", "https://www.ine.es/dynt3/inebase/es/index.htm?padre=517"]],
+  "chOrigenRutas": [["Eurostat · avia_par_es", "https://ec.europa.eu/eurostat/databrowser/view/avia_par_es/default/table"]],
+  "chOrigenEvol": [["Eurostat · avia_par_es", "https://ec.europa.eu/eurostat/databrowser/view/avia_par_es/default/table"]],
+  "chECB": [["BCE · Data Portal", "https://data.ecb.europa.eu"]],
+  "chDiasPlaya": [["Open-Meteo · Historical Weather API (ERA5)", "https://open-meteo.com/en/docs/historical-weather-api"]]
+};
+// ─── FUENTE BAJO CADA GRÁFICA ───────────────────────────────────────────────
+// Añade «Fuente: …» con enlace debajo de las gráficas que no la llevan ya.
+(function () {
+  const pon = () => {
+    for (const [id, fuentes] of Object.entries(FUENTES_GRAFICAS)) {
+      const c = document.getElementById(id);
+      if (!c) continue;
+      const caja = c.closest(CAJA_GRAFICA) || c.parentElement;
+      if (!caja || caja.querySelector('.fuente-graf') || /Fuente/i.test(caja.textContent || '')) continue;
+      const p = document.createElement('p');
+      p.className = 'fuente-graf';
+      p.innerHTML = 'Fuente: ' + fuentes.map(([t, u]) => u ? `<a href="${u}" target="_blank" rel="noopener">${t}</a>` : t).join(' · ');
+      caja.appendChild(p);
+    }
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', pon); else pon();
+  setTimeout(pon, 4000);
+})();
 </script>
 </body>
 </html>
